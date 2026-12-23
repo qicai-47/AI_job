@@ -1,0 +1,357 @@
+{
+  "retriever_k": 3,
+  "note": "raw relevance scores without threshold; for calibration analysis only",
+  "rows": [
+    {
+      "id": 1,
+      "type": "answerable",
+      "scores": [
+        0.638,
+        0.4727,
+        0.3659
+      ]
+    },
+    {
+      "id": 2,
+      "type": "answerable",
+      "scores": [
+        0.6013,
+        0.4755,
+        0.3805
+      ]
+    },
+    {
+      "id": 3,
+      "type": "answerable",
+      "scores": [
+        0.6239,
+        0.3144,
+        0.1786
+      ]
+    },
+    {
+      "id": 4,
+      "type": "answerable",
+      "scores": [
+        0.5588,
+        0.3453,
+        0.2839
+      ]
+    },
+    {
+      "id": 5,
+      "type": "answerable",
+      "scores": [
+        0.5289,
+        0.3741,
+        0.3657
+      ]
+    },
+    {
+      "id": 6,
+      "type": "answerable",
+      "scores": [
+        0.4954,
+        0.2801,
+        0.2682
+      ]
+    },
+    {
+      "id": 7,
+      "type": "answerable",
+      "scores": [
+        0.7801,
+        0.2738,
+        0.2595
+      ]
+    },
+    {
+      "id": 8,
+      "type": "answerable",
+      "scores": [
+        0.6917,
+        0.354,
+        0.289
+      ]
+    },
+    {
+      "id": 9,
+      "type": "answerable",
+      "scores": [
+        0.4884,
+        0.2526,
+        0.2457
+      ]
+    },
+    {
+      "id": 10,
+      "type": "answerable",
+      "scores": [
+        0.4209,
+        0.3938,
+        0.3739
+      ]
+    },
+    {
+      "id": 11,
+      "type": "answerable",
+      "scores": [
+        0.6836,
+        0.3703,
+        0.2848
+      ]
+    },
+    {
+      "id": 12,
+      "type": "answerable",
+      "scores": [
+        0.5251,
+        0.357,
+        0.2466
+      ]
+    },
+    {
+      "id": 13,
+      "type": "answerable",
+      "scores": [
+        0.441,
+        0.2242,
+        0.1984
+      ]
+    },
+    {
+      "id": 14,
+      "type": "answerable",
+      "scores": [
+        0.5144,
+        0.3251,
+        0.2805
+      ]
+    },
+    {
+      "id": 15,
+      "type": "answerable",
+      "scores": [
+        0.5197,
+        0.3175,
+        0.2974
+      ]
+    },
+    {
+      "id": 16,
+      "type": "answerable",
+      "scores": [
+        0.3885,
+        0.2002,
+        0.1915
+      ]
+    },
+    {
+      "id": 17,
+      "type": "answerable",
+      "scores": [
+        0.4859,
+        0.3521,
+        0.2172
+      ]
+    },
+    {
+      "id": 18,
+      "type": "answerable",
+      "scores": [
+        0.6387,
+        0.3705,
+        0.3606
+      ]
+    },
+    {
+      "id": 19,
+      "type": "answerable",
+      "scores": [
+        0.6446,
+        0.4113,
+        0.2837
+      ]
+    },
+    {
+      "id": 20,
+      "type": "answerable",
+      "scores": [
+        0.4906,
+        0.3118,
+        0.311
+      ]
+    },
+    {
+      "id": 21,
+      "type": "answerable",
+      "scores": [
+        0.3775,
+        0.1916,
+        0.0718
+      ]
+    },
+    {
+      "id": 22,
+      "type": "answerable",
+      "scores": [
+        0.5062,
+        0.1481,
+        0.0934
+      ]
+    },
+    {
+      "id": 23,
+      "type": "answerable",
+      "scores": [
+        0.5104,
+        0.1476,
+        0.1161
+      ]
+    },
+    {
+      "id": 24,
+      "type": "answerable",
+      "scores": [
+        0.4769,
+        0.3701,
+        0.3074
+      ]
+    },
+    {
+      "id": 25,
+      "type": "answerable",
+      "scores": [
+        0.7709,
+        0.2784,
+        0.248
+      ]
+    },
+    {
+      "id": 26,
+      "type": "answerable",
+      "scores": [
+        0.7896,
+        0.3084,
+        0.2834
+      ]
+    },
+    {
+      "id": 27,
+      "type": "answerable",
+      "scores": [
+        0.5978,
+        0.3679,
+        0.3379
+      ]
+    },
+    {
+      "id": 28,
+      "type": "answerable",
+      "scores": [
+        0.5244,
+        0.3173,
+        0.289
+      ]
+    },
+    {
+      "id": 29,
+      "type": "answerable",
+      "scores": [
+        0.366,
+        0.3551,
+        0.1767
+      ]
+    },
+    {
+      "id": 30,
+      "type": "answerable",
+      "scores": [
+        0.482,
+        0.3331,
+        0.2517
+      ]
+    },
+    {
+      "id": 31,
+      "type": "answerable",
+      "scores": [
+        0.527,
+        0.3716,
+        0.3667
+      ]
+    },
+    {
+      "id": 32,
+      "type": "answerable",
+      "scores": [
+        0.4934,
+        0.4559,
+        0.392
+      ]
+    },
+    {
+      "id": 33,
+      "type": "answerable",
+      "scores": [
+        0.4211,
+        0.0735,
+        0.0589
+      ]
+    },
+    {
+      "id": 34,
+      "type": "answerable",
+      "scores": [
+        0.5226,
+        0.4051,
+        0.3049
+      ]
+    },
+    {
+      "id": 35,
+      "type": "unanswerable",
+      "scores": [
+        0.4849,
+        0.4351,
+        0.3897
+      ]
+    },
+    {
+      "id": 36,
+      "type": "unanswerable",
+      "scores": [
+        0.3881,
+        0.2806,
+        0.2297
+      ]
+    },
+    {
+      "id": 37,
+      "type": "unanswerable",
+      "scores": [
+        0.1242,
+        0.1234,
+        0.0464
+      ]
+    },
+    {
+      "id": 38,
+      "type": "unanswerable",
+      "scores": [
+        0.3365,
+        0.2714,
+        0.2041
+      ]
+    },
+    {
+      "id": 39,
+      "type": "unanswerable",
+      "scores": [
+        0.3613,
+        0.3035,
+        0.302
+      ]
+    }
+  ]
+}

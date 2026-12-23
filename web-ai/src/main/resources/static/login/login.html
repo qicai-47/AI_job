@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<!-- 登录页面 - 包含账号密码登录表单和注册跳转链接 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>智能工单管理系统 - 登录</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* 全局样式重置 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    /* 页面主体样式 - 使用海浪形流动渐变背景 */
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #0ea5e9, #4f46e5, #0ea5e9, #4f46e5);
+      background-size: 400% 400%;
+      animation: waveGradient 8s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 登录容器样式 */
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 28px 28px;
+      box-shadow:
+              0 20px 40px rgba(15, 23, 42, 0.25),
+              0 0 0 1px rgba(15, 23, 42, 0.03);
+    }
+
+    /* 标题样式 */
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    /* 副标题样式 */
+    .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    /* 表单组样式 */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    /* 标签样式 */
+    label {
+      display: block;
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    /* 输入框容器样式 */
+    .input-wrapper {
+      position: relative;
+    }
+
+    /* 输入框通用样式 */
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      background-color: #f9fafb;
+    }
+
+    /* 输入框聚焦状态样式 */
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+      background-color: #ffffff;
+    }
+
+    /* 输入框占位符样式 */
+    input::placeholder {
+      color: #9ca3af;
+    }
+
+    /* 错误提示样式 */
+    .error {
+      margin-top: 4px;
+      color: #dc2626;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* 操作区域样式（记住我 + 忘记密码） */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0 18px;
+      font-size: 13px;
+    }
+
+    /* 记住我复选框样式 */
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #4b5563;
+    }
+
+    .remember input {
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* 链接样式 */
+    .link {
+      color: #4f46e5;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    /* 提交按钮样式 */
+    button {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow:
+              0 12px 20px rgba(79, 70, 229, 0.35),
+              0 0 0 1px rgba(79, 70, 229, 0.1);
+    }
+
+    button:hover {
+      filter: brightness(1.04);
+      box-shadow:
+              0 16px 28px rgba(79, 70, 229, 0.45),
+              0 0 0 1px rgba(79, 70, 229, 0.15);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow:
+              0 8px 16px rgba(79, 70, 229, 0.3),
+              0 0 0 1px rgba(79, 70, 229, 0.2);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* 加载动画样式 */
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #ffffff;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* 提示文字样式 */
+    .hint {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    /* 消息提示样式 */
+    .message {
+      margin-top: 10px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .message.success {
+      color: #16a34a;
+    }
+
+    .message.error {
+      color: #dc2626;
+    }
+
+    /* 旋转动画 - 用于加载指示器 */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 海浪形流动渐变动画 */
+    @keyframes waveGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 480px) {
+      .container {
+        margin: 0 16px;
+        padding: 24px 18px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- 登录容器 -->
+<div class="container">
+  <div class="title">欢迎登录</div>
+  <div class="subtitle">请输入账号和密码进入系统</div>
+
+  <!-- 登录表单 -->
+  <form id="loginForm">
+    <!-- 账号输入区域 -->
+    <div class="form-group">
+      <label for="username">账号</label>
+      <div class="input-wrapper">
+        <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="请输入账号"
+                autocomplete="username"
+                required
+        />
+      </div>
+      <div id="usernameError" class="error">请输入账号</div>
+    </div>
+
+    <!-- 密码输入区域 -->
+    <div class="form-group">
+      <label for="password">密码</label>
+      <div class="input-wrapper">
+        <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="请输入密码"
+                autocomplete="current-password"
+                required
+        />
+      </div>
+      <div id="passwordError" class="error">请输入密码</div>
+    </div>
+
+    <!-- 操作区域：记住我和忘记密码 -->
+    <div class="actions">
+      <label class="remember">
+        <input id="rememberMe" type="checkbox" />
+        <span>记住我</span>
+      </label>
+      <a href="/login/forget-password.html" class="link">忘记密码？</a>
+    </div>
+
+    <!-- 提交按钮 -->
+    <button id="submitBtn" type="submit">
+      <span id="btnText">登录</span>
+      <span id="btnSpinner" class="btn-spinner" style="display: none;"></span>
+    </button>
+
+    <!-- 消息提示区域 -->
+    <div id="message" class="message"></div>
+
+    <!-- 登录成功提示 -->
+    <div class="hint">登录成功后将自动跳转到系统首页。</div>
+
+    <!-- 注册跳转链接 -->
+    <div style="text-align: center; margin-top: 16px;">
+      <a href="/login/register.html" class="link">没有账号？立即注册</a>
+    </div>
+  </form>
+</div>
+
+<!-- JavaScript 逻辑 -->
+<script>
+  // 获取DOM元素
+  const form = document.getElementById("loginForm");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const usernameError = document.getElementById("usernameError");
+  const passwordError = document.getElementById("passwordError");
+  const messageEl = document.getElementById("message");
+  const submitBtn = document.getElementById("submitBtn");
+  const btnText = document.getElementById("btnText");
+  const btnSpinner = document.getElementById("btnSpinner");
+
+  /**
+   * 设置按钮加载状态
+   * @param {boolean} loading - 是否处于加载状态
+   */
+  function setLoading(loading) {
+    submitBtn.disabled = loading;
+    btnText.textContent = loading ? "登录中..." : "登录";
+    btnSpinner.style.display = loading ? "inline-block" : "none";
+  }
+
+  // 表单提交事件处理
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    // 简单前端校验
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+    let valid = true;
+
+    // 隐藏所有错误提示
+    usernameError.style.display = "none";
+    passwordError.style.display = "none";
+    messageEl.style.display = "none";
+
+    // 验证账号
+    if (!username) {
+      usernameError.style.display = "block";
+      valid = false;
+    }
+    // 验证密码
+    if (!password) {
+      passwordError.style.display = "block";
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // 显示加载状态
+    setLoading(true);
+
+    try {
+      // 发送登录请求
+      const res = await fetch("/api/login/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      // 根据后端返回的 code 字段判断登录结果
+      // 假设 code = 200 表示成功，其他表示失败
+      if (data && data.code === 200) {
+        // 登录成功处理
+        messageEl.textContent = "登录成功";
+        messageEl.className = "message success";
+        messageEl.style.display = "block";
+
+        // 保存 token、用户名、用户 ID 和角色到 localStorage
+        if (data.data && data.data.token) {
+          localStorage.setItem('token', data.data.token);
+        }
+        if (data.data && data.data.username) {
+          localStorage.setItem('username', data.data.username);
+        }
+        if (data.data) {
+          localStorage.setItem('userId', data.data.id);
+          localStorage.setItem('userRole', data.data.role || 'USER');
+        }
+
+        // 登录成功后根据角色跳转
+        setTimeout(() => {
+          const role = data.data.role || 'USER';
+          if (role === 'ADMIN') {
+            window.location.href = "/admin/admin.html";
+          } else if (role === 'QC') {
+            window.location.href = "/qc/qc-dashboard.html";
+          } else {
+            window.location.href = "/index.html";
+          }
+        }, 1000);
+      } else {
+        // 登录失败处理
+        const msg =
+                (data && data.message ) ||
+                "登录失败，请检查账号或密码";
+        messageEl.textContent = msg;
+        messageEl.className = "message error";
+        messageEl.style.display = "block";
+        messageEl.style.display = "block";
+      }
+    } catch (err) {
+      // 网络错误处理
+      console.error(err);
+      messageEl.textContent = "网络异常，请稍后重试";
+      messageEl.className = "message error";
+      messageEl.style.display = "block";
+    } finally {
+      // 恢复按钮状态
+      setLoading(false);
+    }
+  });
+</script>
+</body>
+</html>

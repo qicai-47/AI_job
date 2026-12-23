@@ -1,0 +1,495 @@
+{
+  "evaluated_at_utc": "2026-12-21T15:19:36.584590+00:00",
+  "dataset": "ai/eval/questions.json",
+  "evaluation_type": "retrieval_only_keyword_hit_and_empty_evidence",
+  "total_questions": 39,
+  "answerable": {
+    "total": 34,
+    "hits": 34,
+    "hit_rate_percent": 100.0
+  },
+  "unanswerable": {
+    "total": 5,
+    "correct_no_evidence": 1,
+    "no_evidence_rate_percent": 20.0
+  },
+  "average_retrieval_latency_ms": 277.6,
+  "records": [
+    {
+      "id": 1,
+      "category": "退换货",
+      "question": "商品签收后几天内可以申请无理由退货？",
+      "retrieved": 3,
+      "latency_ms": 434.3,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "7 天"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "退换货",
+      "question": "质量问题多久之内可以申请换货？",
+      "retrieved": 3,
+      "latency_ms": 249.0,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "15 天"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "保修",
+      "question": "整机和主要部件的保修期分别是多久？",
+      "retrieved": 2,
+      "latency_ms": 260.9,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "12 个月",
+        "24 个月"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "维修",
+      "question": "上门维修需要提前多久预约？",
+      "retrieved": 2,
+      "latency_ms": 238.9,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "24 小时"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "物流",
+      "question": "物流停滞超过多久可以联系客服核查？",
+      "retrieved": 3,
+      "latency_ms": 257.3,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "72 小时"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "发票",
+      "question": "电子发票什么时候发送？",
+      "retrieved": 1,
+      "latency_ms": 245.3,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "3 个工作日"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "服务时效",
+      "question": "紧急工单多久之内必须响应？",
+      "retrieved": 1,
+      "latency_ms": 241.5,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "4 小时"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "服务时效",
+      "question": "工单超过多久会进入超时预警？",
+      "retrieved": 2,
+      "latency_ms": 278.1,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "24 小时"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "退换货",
+      "question": "哪些商品不支持无理由退货？",
+      "retrieved": 1,
+      "latency_ms": 257.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "定制",
+        "耗材",
+        "激活后的软件"
+      ]
+    },
+    {
+      "id": 10,
+      "category": "退换货",
+      "question": "退款审核通过后多久原路退回？",
+      "retrieved": 3,
+      "latency_ms": 257.9,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "3 至 5 个工作日"
+      ]
+    },
+    {
+      "id": 11,
+      "category": "工单受理",
+      "question": "用户可以通过哪些渠道提交售后工单？",
+      "retrieved": 2,
+      "latency_ms": 236.6,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "网页表单",
+        "在线客服"
+      ]
+    },
+    {
+      "id": 12,
+      "category": "维修",
+      "question": "上门维修的服务时间是几点到几点？",
+      "retrieved": 2,
+      "latency_ms": 248.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "9:00",
+        "18:00"
+      ]
+    },
+    {
+      "id": 13,
+      "category": "退换货",
+      "question": "申请无理由退货需要满足哪些条件？",
+      "retrieved": 1,
+      "latency_ms": 257.4,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "未使用",
+        "包装完整"
+      ]
+    },
+    {
+      "id": 14,
+      "category": "退换货",
+      "question": "办理退换货要准备哪些材料？",
+      "retrieved": 2,
+      "latency_ms": 253.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "订单号",
+        "工单编号",
+        "商品照片"
+      ]
+    },
+    {
+      "id": 15,
+      "category": "保修",
+      "question": "保修期内维修需要支付人工费吗？",
+      "retrieved": 2,
+      "latency_ms": 259.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "不收取人工费",
+        "不收取"
+      ]
+    },
+    {
+      "id": 16,
+      "category": "保修",
+      "question": "保修期外的维修费用包括哪些？",
+      "retrieved": 1,
+      "latency_ms": 253.9,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "检测费",
+        "配件费用"
+      ]
+    },
+    {
+      "id": 17,
+      "category": "保修",
+      "question": "哪些情况不在免费保修范围内？",
+      "retrieved": 2,
+      "latency_ms": 267.4,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "人为损坏",
+        "进水",
+        "私自拆修"
+      ]
+    },
+    {
+      "id": 18,
+      "category": "物流",
+      "question": "正常情况下订单付款后多久发出？",
+      "retrieved": 3,
+      "latency_ms": 258.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "48 小时"
+      ]
+    },
+    {
+      "id": 19,
+      "category": "物流",
+      "question": "偏远地区的配送时效是多久？",
+      "retrieved": 2,
+      "latency_ms": 273.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "5 至 7 个工作日"
+      ]
+    },
+    {
+      "id": 20,
+      "category": "物流",
+      "question": "收到外包装破损的包裹应该怎么处理？",
+      "retrieved": 3,
+      "latency_ms": 242.3,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "拍照",
+        "拒收"
+      ]
+    },
+    {
+      "id": 21,
+      "category": "发票",
+      "question": "电子发票会发送到哪里？",
+      "retrieved": 1,
+      "latency_ms": 248.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "预留邮箱"
+      ]
+    },
+    {
+      "id": 22,
+      "category": "发票",
+      "question": "开票前可以修改发票的哪些信息？",
+      "retrieved": 1,
+      "latency_ms": 292.9,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "抬头",
+        "税号"
+      ]
+    },
+    {
+      "id": 23,
+      "category": "发票",
+      "question": "已经开具的发票信息填错了怎么重开？",
+      "retrieved": 1,
+      "latency_ms": 296.5,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "作废",
+        "重开"
+      ]
+    },
+    {
+      "id": 24,
+      "category": "费用",
+      "question": "遇到重复扣款时申请售后需要提供什么？",
+      "retrieved": 3,
+      "latency_ms": 456.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "订单截图"
+      ]
+    },
+    {
+      "id": 25,
+      "category": "服务时效",
+      "question": "高优先级工单的响应时限是多少？",
+      "retrieved": 1,
+      "latency_ms": 259.4,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "8 小时"
+      ]
+    },
+    {
+      "id": 26,
+      "category": "服务时效",
+      "question": "普通工单应在多长时间内响应？",
+      "retrieved": 2,
+      "latency_ms": 255.3,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "24 小时"
+      ]
+    },
+    {
+      "id": 27,
+      "category": "工单受理",
+      "question": "提交售后工单时必须填写哪些信息？",
+      "retrieved": 3,
+      "latency_ms": 239.6,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "联系人",
+        "联系电话",
+        "问题描述"
+      ]
+    },
+    {
+      "id": 28,
+      "category": "工单受理",
+      "question": "提交工单时可以附上哪些附件帮助定位问题？",
+      "retrieved": 2,
+      "latency_ms": 338.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "截图",
+        "日志"
+      ]
+    },
+    {
+      "id": 29,
+      "category": "工单受理",
+      "question": "工单自动分类失败后会进入什么状态？",
+      "retrieved": 2,
+      "latency_ms": 248.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "待分类",
+        "人工处理"
+      ]
+    },
+    {
+      "id": 30,
+      "category": "退换货",
+      "question": "七天无理由退货的期限从什么时候开始计算？",
+      "retrieved": 2,
+      "latency_ms": 230.1,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "签收之日起",
+        "签收"
+      ]
+    },
+    {
+      "id": 31,
+      "category": "退换货",
+      "question": "非人为质量问题申请换货的十五天从哪天起算？",
+      "retrieved": 3,
+      "latency_ms": 241.6,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "签收之日起",
+        "签收"
+      ]
+    },
+    {
+      "id": 32,
+      "category": "退换货",
+      "question": "手机签收第十天出现非人为屏幕故障，可以申请换货吗？",
+      "retrieved": 3,
+      "latency_ms": 284.7,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "15 天",
+        "换货"
+      ]
+    },
+    {
+      "id": 33,
+      "category": "发票",
+      "question": "发票已经开具，但发现税号填错了应该怎么办？",
+      "retrieved": 1,
+      "latency_ms": 245.2,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "作废",
+        "重开"
+      ]
+    },
+    {
+      "id": 34,
+      "category": "物流",
+      "question": "包裹物流信息三天都没有更新，可以找客服核查吗？",
+      "retrieved": 3,
+      "latency_ms": 547.8,
+      "type": "answerable",
+      "hit": true,
+      "matched_keywords": [
+        "72 小时"
+      ]
+    },
+    {
+      "id": 35,
+      "category": "未覆盖",
+      "question": "售后维修支持货到付款吗？",
+      "retrieved": 3,
+      "latency_ms": 289.3,
+      "type": "unanswerable",
+      "correct_no_evidence": false
+    },
+    {
+      "id": 36,
+      "category": "未覆盖",
+      "question": "你们在上海有哪些线下维修网点？",
+      "retrieved": 1,
+      "latency_ms": 252.2,
+      "type": "unanswerable",
+      "correct_no_evidence": false
+    },
+    {
+      "id": 37,
+      "category": "未覆盖",
+      "question": "学生购买可以享受教育优惠吗？",
+      "retrieved": 0,
+      "latency_ms": 291.1,
+      "type": "unanswerable",
+      "correct_no_evidence": true
+    },
+    {
+      "id": 38,
+      "category": "未覆盖",
+      "question": "是否提供旧手机折价换新服务？",
+      "retrieved": 1,
+      "latency_ms": 266.4,
+      "type": "unanswerable",
+      "correct_no_evidence": false
+    },
+    {
+      "id": 39,
+      "category": "未覆盖",
+      "question": "维修时可以申请备用机吗？",
+      "retrieved": 3,
+      "latency_ms": 267.2,
+      "type": "unanswerable",
+      "correct_no_evidence": false
+    }
+  ]
+}

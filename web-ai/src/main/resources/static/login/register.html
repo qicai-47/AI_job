@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>智能工单管理系统 - 注册</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* 全局样式重置 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 页面主体样式 */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #667eea, #764ba2);
+            background-size: 400% 400%;
+            animation: waveGradient 8s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 注册容器样式 */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 28px 28px;
+            box-shadow:
+                    0 20px 40px rgba(15, 23, 42, 0.25),
+                    0 0 0 1px rgba(15, 23, 42, 0.03);
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        /* 副标题样式 */
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* 表单组样式 */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        /* 标签样式 */
+        label {
+            display: block;
+            font-size: 14px;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        /* 输入框容器样式 */
+        .input-wrapper {
+            position: relative;
+        }
+
+        /* 输入框通用样式 */
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            background-color: #f9fafb;
+        }
+
+        /* 输入框聚焦状态样式 */
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.16);
+            background-color: #ffffff;
+        }
+
+        /* 验证码输入区域 */
+        .code-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .code-input-wrapper input {
+            flex: 1;
+        }
+
+        /* 发送验证码按钮 */
+        .btn-code {
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid #764ba2;
+            background: white;
+            color: #764ba2;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-code:hover:not(:disabled) {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-code:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #f3f4f6;
+            border-color: #d1d5db;
+            color: #9ca3af;
+        }
+
+        /* 错误提示样式 */
+        .error {
+            margin-top: 4px;
+            color: #dc2626;
+            font-size: 12px;
+            display: none;
+        }
+
+        /* 成功提示样式 */
+        .success {
+            margin-top: 4px;
+            color: #16a34a;
+            font-size: 12px;
+            display: none;
+        }
+
+        /* 提交按钮样式 */
+        button[type="submit"] {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #764ba2, #6366f1);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            box-shadow:
+                    0 12px 20px rgba(118, 75, 162, 0.35),
+                    0 0 0 1px rgba(118, 75, 162, 0.1);
+        }
+
+        button[type="submit"]:hover {
+            filter: brightness(1.04);
+            box-shadow:
+                    0 16px 28px rgba(118, 75, 162, 0.45),
+                    0 0 0 1px rgba(118, 75, 162, 0.15);
+            transform: translateY(-1px);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+            box-shadow:
+                    0 8px 16px rgba(118, 75, 162, 0.3),
+                    0 0 0 1px rgba(118, 75, 162, 0.2);
+        }
+
+        button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* 加载动画样式 */
+        .btn-spinner {
+            width: 16px;
+            height: 16px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #ffffff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        /* 消息提示样式 */
+        .message {
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            color: #16a34a;
+        }
+
+        .message.error {
+            color: #dc2626;
+        }
+
+        /* 旋转动画 */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 海浪形流动渐变动画 */
+        @keyframes waveGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 480px) {
+            .container {
+                margin: 0 16px;
+                padding: 24px 18px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 注册容器 -->
+<div class="container">
+    <div class="title">创建账号</div>
+    <div class="subtitle">使用邮箱注册新账号</div>
+
+    <!-- 注册表单 -->
+    <form id="registerForm">
+        <!-- 用户名输入区域 -->
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <div class="input-wrapper">
+                <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        placeholder="请输入用户名（3-20 位）"
+                        autocomplete="username"
+                        required
+                />
+            </div>
+            <div id="usernameError" class="error"></div>
+            <div id="usernameSuccess" class="success">✓ 用户名可用</div>
+        </div>
+
+        <!-- 密码输入区域 -->
+        <div class="form-group">
+            <label for="password">密码</label>
+            <div class="input-wrapper">
+                <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="请输入密码（6-20 位）"
+                        autocomplete="new-password"
+                        required
+                />
+            </div>
+            <div id="passwordError" class="error"></div>
+        </div>
+
+        <!-- 确认密码输入区域 -->
+        <div class="form-group">
+            <label for="confirmPassword">确认密码</label>
+            <div class="input-wrapper">
+                <input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type="password"
+                        placeholder="请再次输入密码"
+                        autocomplete="new-password"
+                        required
+                />
+            </div>
+            <div id="confirmPasswordError" class="error"></div>
+        </div>
+
+        <!-- 邮箱输入区域 -->
+        <div class="form-group">
+            <label for="email">邮箱</label>
+            <div class="input-wrapper">
+                <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="请输入邮箱地址"
+                        autocomplete="email"
+                        required
+                />
+            </div>
+            <div id="emailError" class="error"></div>
+        </div>
+
+        <!-- 验证码输入区域 -->
+        <div class="form-group">
+            <label for="code">验证码</label>
+            <div class="code-input-wrapper">
+                <input
+                        id="code"
+                        name="code"
+                        type="text"
+                        placeholder="请输入 6 位验证码"
+                        maxlength="6"
+                        required
+                />
+                <button type="button" id="sendCodeBtn" class="btn-code">发送验证码</button>
+            </div>
+            <div id="codeError" class="error"></div>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button id="submitBtn" type="submit">
+            <span id="btnText">立即注册</span>
+            <span id="btnSpinner" class="btn-spinner" style="display: none;"></span>
+        </button>
+
+        <!-- 消息提示区域 -->
+        <div id="message" class="message"></div>
+
+        <!-- 注册成功提示 -->
+        <div class="hint" style="margin-top: 14px; font-size: 13px; color: #6b7280; text-align: center;">
+            注册成功后将自动跳转到登录页面。
+        </div>
+
+        <!-- 登录跳转链接 -->
+        <div style="text-align: center; margin-top: 16px;">
+            <a href="/login/login.html" class="link" style="color: #764ba2; text-decoration: none; cursor: pointer;">已有账号？立即登录</a>
+        </div>
+    </form>
+</div>
+
+<!-- JavaScript 逻辑 -->
+<script>
+    // 获取 DOM 元素
+    const form = document.getElementById("registerForm");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const emailInput = document.getElementById("email");
+    const codeInput = document.getElementById("code");
+    const sendCodeBtn = document.getElementById("sendCodeBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const btnSpinner = document.getElementById("btnSpinner");
+    const messageEl = document.getElementById("message");
+    const usernameError = document.getElementById("usernameError");
+    const usernameSuccess = document.getElementById("usernameSuccess");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError = document.getElementById("confirmPasswordError");
+    const emailError = document.getElementById("emailError");
+    const codeError = document.getElementById("codeError");
+
+    let isUsernameAvailable = false;
+    let isEmailVerified = false;
+
+    /**
+     * 设置按钮加载状态
+     * @param {boolean} loading - 是否处于加载状态
+     */
+    function setLoading(loading) {
+        submitBtn.disabled = loading;
+        btnText.textContent = loading ? "注册中..." : "立即注册";
+        btnSpinner.style.display = loading ? "inline-block" : "none";
+    }
+
+    /**
+     * 设置发送验证码按钮状态
+     * @param {boolean} disabled - 是否禁用
+     * @param {number} countdown - 倒计时秒数
+     */
+    function setSendCodeButtonState(disabled, countdown = 0) {
+        sendCodeBtn.disabled = disabled;
+        if (countdown > 0) {
+            sendCodeBtn.textContent = `${countdown}s 后重发`;
+        } else {
+            sendCodeBtn.textContent = disabled ? '已发送' : '发送验证码';
+        }
+    }
+
+    // 用户名失焦检查
+    usernameInput.addEventListener('blur', async function() {
+        const username = this.value.trim();
+        
+        if (!username) {
+            return;
+        }
+
+        // 检查用户名格式
+        if (username.length < 3 || username.length > 20) {
+            usernameError.textContent = '用户名长度为 3-20 位';
+            usernameError.style.display = 'block';
+            usernameSuccess.style.display = 'none';
+            isUsernameAvailable = false;
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/login/checkUsername?username=${encodeURIComponent(username)}`);
+            
+            // 检查响应状态
+            if (!res.ok) {
+                console.error('HTTP 错误:', res.status, res.statusText);
+                throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+            }
+            
+            const data = await res.json();
+            
+            if (data.code === 200 && data.data) {
+                usernameError.style.display = 'none';
+                usernameSuccess.style.display = 'block';
+                isUsernameAvailable = true;
+            } else {
+                usernameError.textContent = '用户名已被使用';
+                usernameError.style.display = 'block';
+                usernameSuccess.style.display = 'none';
+                isUsernameAvailable = false;
+            }
+        } catch (err) {
+            console.error(err);
+            usernameError.textContent = '检查失败，请稍后重试';
+            usernameError.style.display = 'block';
+            usernameSuccess.style.display = 'none';
+            isUsernameAvailable = false;
+        }
+    });
+
+    // 清除用户名提示
+    usernameInput.addEventListener('input', function() {
+        usernameError.style.display = 'none';
+        usernameSuccess.style.display = 'none';
+        isUsernameAvailable = false;
+    });
+
+    // 密码失焦检查
+    passwordInput.addEventListener('blur', function() {
+        const password = this.value;
+        
+        if (!password) {
+            return;
+        }
+
+        if (password.length < 6 || password.length > 20) {
+            passwordError.textContent = '密码长度为 6-20 位';
+            passwordError.style.display = 'block';
+        } else {
+            passwordError.style.display = 'none';
+        }
+    });
+
+    // 确认密码失焦检查
+    confirmPasswordInput.addEventListener('blur', function() {
+        const password = passwordInput.value;
+        const confirmPassword = this.value;
+        
+        if (!confirmPassword) {
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            confirmPasswordError.textContent = '两次输入的密码不一致';
+            confirmPasswordError.style.display = 'block';
+        } else {
+            confirmPasswordError.style.display = 'none';
+        }
+    });
+
+    // 邮箱失焦检查
+    emailInput.addEventListener('blur', function() {
+        const email = this.value.trim();
+        
+        if (!email) {
+            return;
+        }
+
+        // 简单的邮箱格式验证
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            emailError.textContent = '请输入有效的邮箱地址';
+            emailError.style.display = 'block';
+            isEmailVerified = false;
+        } else {
+            emailError.style.display = 'none';
+        }
+    });
+
+    // 发送验证码按钮点击事件
+    sendCodeBtn.addEventListener('click', async function() {
+        const email = emailInput.value.trim();
+        
+        // 验证邮箱
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            emailError.textContent = '请输入邮箱地址';
+            emailError.style.display = 'block';
+            return;
+        }
+        
+        if (!emailRegex.test(email)) {
+            emailError.textContent = '请输入有效的邮箱地址';
+            emailError.style.display = 'block';
+            return;
+        }
+
+        emailError.style.display = 'none';
+
+        try {
+            setSendCodeButtonState(true);
+            
+            const res = await fetch(`/api/login/sendCode?email=${encodeURIComponent(email)}`);
+            const data = await res.json();
+            
+            if (data.code === 200) {
+                messageEl.textContent = '验证码已发送，请注意查收邮件';
+                messageEl.className = 'message success';
+                messageEl.style.display = 'block';
+                
+                // 60 秒倒计时
+                let countdown = 60;
+                const timer = setInterval(() => {
+                    countdown--;
+                    if (countdown <= 0) {
+                        clearInterval(timer);
+                        setSendCodeButtonState(false);
+                    } else {
+                        setSendCodeButtonState(true, countdown);
+                    }
+                }, 1000);
+                
+                isEmailVerified = true;
+            } else {
+                messageEl.textContent = data.message || '验证码发送失败';
+                messageEl.className = 'message error';
+                messageEl.style.display = 'block';
+                setSendCodeButtonState(false);
+            }
+        } catch (err) {
+            console.error(err);
+            messageEl.textContent = '网络异常，请稍后重试';
+            messageEl.className = 'message error';
+            messageEl.style.display = 'block';
+            setSendCodeButtonState(false);
+        }
+    });
+
+    // 表单提交事件处理
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        // 隐藏所有错误提示
+        usernameError.style.display = 'none';
+        passwordError.style.display = 'none';
+        confirmPasswordError.style.display = 'none';
+        emailError.style.display = 'none';
+        codeError.style.display = 'none';
+        messageEl.style.display = 'none';
+
+        // 获取表单数据
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+        const confirmPassword = confirmPasswordInput.value.trim();
+        const email = emailInput.value.trim();
+        const code = codeInput.value.trim();
+
+        // 前端验证
+        let valid = true;
+
+        // 验证用户名
+        if (!username) {
+            usernameError.textContent = '请输入用户名';
+            usernameError.style.display = 'block';
+            valid = false;
+        } else if (!isUsernameAvailable) {
+            usernameError.textContent = '用户名不可用';
+            usernameError.style.display = 'block';
+            valid = false;
+        }
+
+        // 验证密码
+        if (!password) {
+            passwordError.textContent = '请输入密码';
+            passwordError.style.display = 'block';
+            valid = false;
+        } else if (password.length < 6 || password.length > 20) {
+            passwordError.textContent = '密码长度为 6-20 位';
+            passwordError.style.display = 'block';
+            valid = false;
+        }
+
+        // 验证确认密码
+        if (!confirmPassword) {
+            confirmPasswordError.textContent = '请确认密码';
+            confirmPasswordError.style.display = 'block';
+            valid = false;
+        } else if (password !== confirmPassword) {
+            confirmPasswordError.textContent = '两次输入的密码不一致';
+            confirmPasswordError.style.display = 'block';
+            valid = false;
+        }
+
+        // 验证邮箱
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            emailError.textContent = '请输入邮箱地址';
+            emailError.style.display = 'block';
+            valid = false;
+        } else if (!emailRegex.test(email)) {
+            emailError.textContent = '请输入有效的邮箱地址';
+            emailError.style.display = 'block';
+            valid = false;
+        }
+
+        // 验证验证码
+        if (!code) {
+            codeError.textContent = '请输入验证码';
+            codeError.style.display = 'block';
+            valid = false;
+        } else if (code.length !== 6) {
+            codeError.textContent = '验证码为 6 位数字';
+            codeError.style.display = 'block';
+            valid = false;
+        }
+
+        if (!valid) return;
+
+        // 显示加载状态
+        setLoading(true);
+
+        try {
+            // 发送注册请求
+            const res = await fetch("/api/login/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username: username,
+                    password: password,
+                    email: email,
+                    code: code
+                })
+            });
+
+            const data = await res.json();
+
+            // 根据后端返回的 code 字段判断注册结果
+            if (data && data.code === 200) {
+                // 注册成功处理
+                messageEl.textContent = "注册成功";
+                messageEl.className = "message success";
+                messageEl.style.display = "block";
+
+                // 注册成功后 1.5 秒跳转登录页面
+                setTimeout(() => {
+                    window.location.href = "/login/login.html";
+                }, 1500);
+            } else {
+                // 注册失败处理
+                const msg = (data && data.message) || "注册失败，请检查信息";
+                messageEl.textContent = msg;
+                messageEl.className = "message error";
+                messageEl.style.display = "block";
+            }
+        } catch (err) {
+            // 网络错误处理
+            console.error(err);
+            messageEl.textContent = "网络异常，请稍后重试";
+            messageEl.className = "message error";
+            messageEl.style.display = "block";
+        } finally {
+            // 恢复按钮状态
+            setLoading(false);
+        }
+    });
+</script>
+</body>
+</html>

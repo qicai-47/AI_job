@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>智能工单管理系统</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 20px 40px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            fill: #e5e7eb;
+        }
+
+        .empty-text {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .btn-create {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* 导航按钮样式 */
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-nav:hover {
+            background: rgba(102, 126, 234, 0.1);
+            border-color: #667eea;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .btn-nav:active {
+            transform: translateY(0);
+        }
+        
+        .btn-nav svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">智能工单管理系统</div>
+            <div class="nav-links">
+                <button onclick="navigateTo('/index.html')" class="btn-nav" title="首页">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    首页
+                </button>
+                <button onclick="navigateTo('/ticket/upload.html')" class="btn-nav" title="上传工单">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    上传工单
+                </button>
+                <a href="/login/login.html" class="btn-login" id="loginBtn">登录</a>
+                <button class="btn-login" id="logoutBtn" style="display: none; margin-left: 10px;">退出登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>📋 我的工单</h1>
+        <p class="subtitle">查看和管理您的所有工单记录</p>
+
+        <!-- 工单筛选区域 -->
+        <div style="background: #f9fafb; border-radius: 12px; padding: 20px; margin-bottom: 30px; border: 1px solid #e5e7eb;">
+            <h3 style="font-size: 16px; color: #333; margin-bottom: 15px; font-weight: 600;">🔍 工单筛选</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div>
+                    <label style="display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px;">工单编号</label>
+                    <input type="text" id="filterTicketNo" placeholder="输入工单编号" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px;">提交人</label>
+                    <input type="text" id="filterContactName" placeholder="输入联系人姓名" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px;">优先级</label>
+                    <select id="filterPriority" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: white;">
+                        <option value="">全部优先级</option>
+                        <option value="紧急">紧急</option>
+                        <option value="高">高</option>
+                        <option value="中">中</option>
+                        <option value="低">低</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px;">状态</label>
+                    <select id="filterStatus" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: white;">
+                        <option value="">全部状态</option>
+                        <option value="待分类">待分类</option>
+                        <option value="处理中">处理中</option>
+                        <option value="已解决">已解决</option>
+                        <option value="已关闭">已关闭</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 13px; color: #6b7280; margin-bottom: 6px;">数据来源</label>
+                    <select id="filterSource" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: white;">
+                        <option value="mine">我的工单</option>
+                        <option value="all">所有人工单</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 10px;">
+                    <button onclick="applyFilters()" style="flex: 1; padding: 10px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s ease;">
+                        🔍 筛选
+                    </button>
+                    <button onclick="resetFilters()" style="flex: 1; padding: 10px 20px; background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s ease;">
+                        🔄 重置
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingState" style="text-align: center; padding: 80px 20px;">
+            <div class="spinner" style="display: inline-block;"></div>
+            <p style="color: #6b7280; margin-top: 20px;">加载中...</p>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+            </svg>
+            <p class="empty-text">暂无工单数据</p>
+            <a href="/ticket/upload" class="btn-create">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                创建第一个工单
+            </a>
+        </div>
+
+        <div id="ticketList" style="display: none;"></div>
+    </div>
+
+    <script>
+        // 当前筛选条件
+        let currentFilters = {
+            ticketNo: '',
+            contactName: '',
+            priority: '',
+            status: '',
+            source: 'mine'
+        };
+        
+        // 加载工单列表
+        async function loadTicketList(filters = {}) {
+            const loadingState = document.getElementById('loadingState');
+            const emptyState = document.getElementById('emptyState');
+            const ticketList = document.getElementById('ticketList');
+            
+            try {
+                // 根据筛选条件决定获取哪个用户的工单
+                const userId = localStorage.getItem('userId');
+                const token = localStorage.getItem('token');
+                let url;
+                
+                // 如果选择"所有人工单"且用户已登录，则获取所有工单
+                if (filters.source === 'all' && token) {
+                    url = '/api/ticket/list';
+                } else if (userId && filters.source === 'mine') {
+                    url = `/api/ticket/user/${userId}`;
+                } else {
+                    // 未登录则获取所有工单（公开访问）
+                    url = '/api/ticket/list';
+                }
+                
+                const headers = {};
+                // 如果已登录，添加 Token
+                if (token) {
+                    headers['Authorization'] = token;
+                }
+                
+                const response = await fetch(url, { headers });
+                const result = await response.json();
+                
+                loadingState.style.display = 'none';
+                
+                if ((result.code === 200 || result.code === 0) && result.data && result.data.length > 0) {
+                    // 应用前端筛选
+                    const filteredData = filterTickets(result.data, filters);
+                    if (filteredData.length > 0) {
+                        renderTicketList(filteredData);
+                        ticketList.style.display = 'block';
+                        emptyState.style.display = 'none';
+                    } else {
+                        ticketList.style.display = 'none';
+                        emptyState.style.display = 'block';
+                        document.querySelector('.empty-text').textContent = '暂无符合条件的工单';
+                    }
+                } else {
+                    ticketList.style.display = 'none';
+                    emptyState.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('加载工单列表失败:', error);
+                loadingState.style.display = 'none';
+                emptyState.style.display = 'block';
+                document.querySelector('.empty-text').textContent = '加载失败，请稍后重试';
+            }
+        }
+        
+        // 前端筛选函数
+        function filterTickets(tickets, filters) {
+            return tickets.filter(ticket => {
+                // 工单编号筛选
+                if (filters.ticketNo && !ticket.ticketNo.toLowerCase().includes(filters.ticketNo.toLowerCase())) {
+                    return false;
+                }
+                // 联系人筛选
+                if (filters.contactName && ticket.contactName && !ticket.contactName.toLowerCase().includes(filters.contactName.toLowerCase())) {
+                    return false;
+                }
+                // 优先级筛选
+                if (filters.priority && ticket.priority !== filters.priority) {
+                    return false;
+                }
+                // 状态筛选
+                if (filters.status && ticket.status !== filters.status) {
+                    return false;
+                }
+                return true;
+            });
+        }
+        
+        // 应用筛选
+        function applyFilters() {
+            currentFilters.ticketNo = document.getElementById('filterTicketNo').value.trim();
+            currentFilters.contactName = document.getElementById('filterContactName').value.trim();
+            currentFilters.priority = document.getElementById('filterPriority').value;
+            currentFilters.status = document.getElementById('filterStatus').value;
+            currentFilters.source = document.getElementById('filterSource').value;
+            
+            loadTicketList(currentFilters);
+        }
+        
+        // 重置筛选
+        function resetFilters() {
+            document.getElementById('filterTicketNo').value = '';
+            document.getElementById('filterContactName').value = '';
+            document.getElementById('filterPriority').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterSource').value = 'mine';
+            
+            currentFilters = {
+                ticketNo: '',
+                contactName: '',
+                priority: '',
+                status: '',
+                source: 'mine'
+            };
+            
+            loadTicketList(currentFilters);
+        }
+        
+        // 渲染工单列表
+        function renderTicketList(tickets) {
+            const ticketList = document.getElementById('ticketList');
+            ticketList.innerHTML = '';
+            
+            tickets.forEach(ticket => {
+                const ticketCard = document.createElement('div');
+                ticketCard.style.cssText = `
+                    background: #f9fafb;
+                    border-radius: 12px;
+                    padding: 20px;
+                    margin-bottom: 20px;
+                    border: 1px solid #e5e7eb;
+                    transition: all 0.3s ease;
+                `;
+                ticketCard.onmouseover = function() {
+                    this.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.2)';
+                    this.style.borderColor = '#667eea';
+                };
+                ticketCard.onmouseout = function() {
+                    this.style.boxShadow = 'none';
+                    this.style.borderColor = '#e5e7eb';
+                };
+                
+                // 根据优先级设置颜色
+                const priorityColors = {
+                    '紧急': '#dc2626',
+                    '高': '#d97706',
+                    '中': '#2563eb',
+                    '低': '#059669'
+                };
+                const priorityColor = priorityColors[ticket.priority] || '#6b7280';
+                
+                // 格式化时间
+                const submitTime = formatDateTime(ticket.submitTime);
+                
+                ticketCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                        <div>
+                            <h3 style="font-size: 18px; color: #333; margin-bottom: 8px;">${ticket.ticketNo}</h3>
+                            <p style="font-size: 14px; color: #6b7280;">提交时间：${submitTime}</p>
+                        </div>
+                        <span style="display: inline-block; padding: 6px 12px; background: ${priorityColor}; color: white; border-radius: 8px; font-size: 13px; font-weight: 500;">
+                            ${ticket.priority}
+                        </span>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <p style="font-size: 14px; color: #374151; margin-bottom: 8px;">
+                            <strong>问题描述：</strong>${ticket.description || '无'}
+                        </p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                        <div>
+                            <span style="font-size: 12px; color: #9ca3af;">联系人</span>
+                            <p style="font-size: 14px; color: #374151; margin: 4px 0;">${ticket.contactName || '-'}</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; color: #9ca3af;">联系电话</span>
+                            <p style="font-size: 14px; color: #374151; margin: 4px 0;">${ticket.contactPhone || '-'}</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; color: #9ca3af;">联系邮箱</span>
+                            <p style="font-size: 14px; color: #374151; margin: 4px 0;">${ticket.contactEmail || '-'}</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 12px; color: #9ca3af;">状态</span>
+                            <p style="font-size: 14px; color: #374151; margin: 4px 0;">${ticket.status || '待分类'}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button onclick="viewTicketDetail(${ticket.id})" style="padding: 8px 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.3s ease;">
+                            查看详情
+                        </button>
+                        ${ticket.status === '已解决' || ticket.status === 'resolved' ? `
+                            <button onclick="rateTicket(${ticket.id}, ${ticket.rating || 0})" style="padding: 8px 16px; background: #f59e0b; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.3s ease;">
+                                ⭐ ${ticket.rating ? ticket.rating + '分' : '评分'}
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                
+                ticketList.appendChild(ticketCard);
+            });
+        }
+        
+        // 格式化日期时间
+        function formatDateTime(dateTimeStr) {
+            if (!dateTimeStr) return '-';
+            const date = new Date(dateTimeStr);
+            return date.getFullYear() + '-' +
+                   String(date.getMonth() + 1).padStart(2, '0') + '-' +
+                   String(date.getDate()).padStart(2, '0') + ' ' +
+                   String(date.getHours()).padStart(2, '0') + ':' +
+                   String(date.getMinutes()).padStart(2, '0');
+        }
+        
+        // 查看工单详情
+        function viewTicketDetail(id) {
+            window.location.href = `/ticket/detail.html?id=${id}`;
+        }
+        
+        // 评分工单
+        async function rateTicket(ticketId, currentRating) {
+            const rating = prompt(`请为工单评分（1-5分）：\n当前评分：${currentRating || '未评分'}`, currentRating || '');
+            
+            if (rating === null) return;
+            
+            const ratingNum = parseInt(rating);
+            if (isNaN(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+                alert('请输入 1-5 之间的整数');
+                return;
+            }
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/ticket/update', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': token
+                    },
+                    body: JSON.stringify({
+                        id: ticketId,
+                        rating: ratingNum
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.code === 200) {
+                    alert('评分成功！');
+                    loadTicketList(currentFilters);
+                } else {
+                    alert(result.message || '评分失败');
+                }
+            } catch (error) {
+                console.error('评分失败:', error);
+                alert('评分失败，请稍后重试');
+            }
+        }
+        
+        function checkLoginStatus() {
+            const token = localStorage.getItem('token');
+            const username = localStorage.getItem('username');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            if (token && username) {
+                loginBtn.textContent = username;
+                loginBtn.href = 'javascript:void(0)';
+                loginBtn.style.cursor = 'default';
+                loginBtn.onclick = function(e) {
+                    e.preventDefault();
+                };
+                logoutBtn.style.display = 'inline-block';
+                logoutBtn.onclick = function(e) {
+                    e.preventDefault();
+                    logout();
+                };
+            } else {
+                loginBtn.textContent = '登录';
+                loginBtn.href = '/login/login.html';
+                loginBtn.style.cursor = 'pointer';
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('username');
+            alert('退出登录成功！');
+            window.location.href = '/index.html';  // 跳转到首页
+        }
+        
+        // 发送请求并携带 Token，然后跳转页面
+        async function navigateTo(targetUrl) {
+            const token = localStorage.getItem('token');
+            
+            // 如果没有 Token，提示登录
+            if (!token) {
+                alert('请先登录后再访问此功能');
+                window.location.href = '/login/login.html';
+                return;
+            }
+            
+            // 直接跳转，TokenFilter 会自动验证
+            window.location.href = targetUrl;
+        }
+
+        window.addEventListener('load', function() {
+            checkLoginStatus();
+            // 检查是否为管理员或已登录，决定是否显示"所有人工单"选项
+            const token = localStorage.getItem('token');
+            if (!token) {
+                // 未登录时隐藏数据来源选项
+                document.getElementById('filterSource').parentElement.style.display = 'none';
+            }
+            loadTicketList(currentFilters);
+        });
+    </script>
+</body>
+</html>

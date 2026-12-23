@@ -1,0 +1,14 @@
+# Agent 配置文件
+# 密钥从环境变量 DASHSCOPE_API_KEY 读取（可在 Chatbot/.env 中配置）
+
+model:
+  # 使用当前账号有免费额度的模型；额度用尽后可在百炼控制台切换
+  model_name: qwen4-max
+  temperature: 0.7
+  api_key: ${DASHSCOPE_API_KEY}
+
+# Agent 执行器配置（代码中当前默认值；可用于后续接入）
+executor:
+  verbose: true
+  max_iterations: 10
+  timeout: 60

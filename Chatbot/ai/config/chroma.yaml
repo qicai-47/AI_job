@@ -1,0 +1,13 @@
+collection_name: ai_db
+persist_directory: ../data/chroma_db
+k: 3
+# 检索结果的最低相关性分数（1 - 距离，范围约 0~1）；低于该值视为无参考资料
+score_threshold: 0.3
+data_path: data
+md5_hex_store: md5.text
+allow_knowledge_file_type: ["txt","pdf"]
+
+#文本分割器
+chunk_size: 200
+chunk_overlap: 20
+separators: ["\n\n", "\n", "。", "！", "？", "；", " ", ""]
